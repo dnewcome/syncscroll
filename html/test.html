@@ -1,0 +1,234 @@
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synchronized Scrolling Columns</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+    
+    .columns {
+      display: flex;
+      height: 600px;
+    }
+    
+    .column {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    
+    .left-column {
+      border-right: 2px solid #e0e0e0;
+      background: #fafafa;
+    }
+    
+    .right-column {
+      background: white;
+    }
+    
+    .item {
+      padding: 16px;
+      margin-bottom: 12px;
+      background: white;
+      border-radius: 6px;
+      border: 1px solid #e0e0e0;
+    }
+    
+    .left-column .item {
+      background: #e3f2fd;
+      border-color: #90caf9;
+    }
+    
+    .item h3 {
+      margin: 0 0 8px 0;
+      color: #1976d2;
+    }
+    
+    .item p {
+      margin: 0;
+      color: #666;
+      line-height: 1.5;
+    }
+    
+    .header {
+      padding: 20px 24px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .header h1 {
+      margin: 0 0 8px 0;
+      font-size: 24px;
+    }
+    
+    .header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Synchronized Scrolling Demo</h1>
+      <p>Scroll the left column to see both columns move together proportionally</p>
+    </div>
+    
+    <div class="columns">
+      <div class="column left-column" id="leftColumn">
+        <div class="item">
+          <h3>Item 1</h3>
+          <p>This is a fixed-height column that controls the scroll.</p>
+        </div>
+        <div class="item">
+          <h3>Item 2</h3>
+          <p>When you scroll here, the right column follows proportionally.</p>
+        </div>
+        <div class="item">
+          <h3>Item 3</h3>
+          <p>The left column has a maximum height of 600px.</p>
+        </div>
+        <div class="item">
+          <h3>Item 4</h3>
+          <p>Both columns scroll in perfect sync based on percentage.</p>
+        </div>
+        <div class="item">
+          <h3>Item 5</h3>
+          <p>Try scrolling with your mouse wheel or trackpad.</p>
+        </div>
+        <div class="item">
+          <h3>Item 6</h3>
+          <p>The scroll behavior is smooth and natural.</p>
+        </div>
+        <div class="item">
+          <h3>Item 7</h3>
+          <p>You can add as much content as you need.</p>
+        </div>
+        <div class="item">
+          <h3>Item 8</h3>
+          <p>The right column can have different content lengths.</p>
+        </div>
+        <div class="item">
+          <h3>Item 9</h3>
+          <p>This creates an interesting synchronized experience.</p>
+        </div>
+        <div class="item">
+          <h3>Item 10</h3>
+          <p>Keep scrolling to see more content!</p>
+        </div>
+        <div class="item">
+          <h3>Item 11</h3>
+          <p>Almost there...</p>
+        </div>
+        <div class="item">
+          <h3>Item 12</h3>
+          <p>This is the last item in the left column!</p>
+        </div>
+      </div>
+      
+      <div class="column right-column" id="rightColumn">
+        <div class="item">
+          <h3>Detail 1</h3>
+          <p>This column has variable height based on content. It follows the left column's scroll position proportionally.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 2</h3>
+          <p>The synchronization works by calculating the scroll percentage of the left column and applying the same percentage to the right column. This ensures that when the left reaches 100%, so does the right.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 3</h3>
+          <p>You can have much longer paragraphs here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 4</h3>
+          <p>The content here can be completely different from the left side. It doesn't matter if this column is much taller or shorter than the left column.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 5</h3>
+          <p>Both columns maintain their own scrollbars, but scrolling the left one controls both proportionally. The math ensures perfect alignment at the start and end points.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 6</h3>
+          <p>This is useful for side-by-side comparisons or master-detail views where the content lengths differ significantly.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 7</h3>
+          <p>The right column can extend beyond the visible area based on its content length. It will scroll along with the left column regardless of how much content it contains. The proportional scrolling ensures everything stays synchronized.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 8</h3>
+          <p>This pattern is commonly used in applications like code editors, documentation viewers, and comparison tools. Each side can have different amounts of content.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 9</h3>
+          <p>The implementation is clean and doesn't require any external libraries. Just pure JavaScript calculating scroll percentages and applying them proportionally.</p>
+        </div>
+        <div class="item">
+          <h3>Detail 10</h3>
+          <p>Notice how this column has extra content compared to the left...</p>
+        </div>
+        <div class="item">
+          <h3>Detail 11</h3>
+          <p>More content here to demonstrate the proportional scrolling...</p>
+        </div>
+        <div class="item">
+          <h3>Detail 12</h3>
+          <p>Even more content to make this column taller...</p>
+        </div>
+        <div class="item">
+          <h3>Detail 13</h3>
+          <p>And still more...</p>
+        </div>
+        <div class="item">
+          <h3>Detail 14</h3>
+          <p>Getting close now...</p>
+        </div>
+        <div class="item">
+          <h3>Detail 15</h3>
+          <p>You've reached the end! When the left column is at the bottom, this column should be too!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const leftColumn = document.getElementById('leftColumn');
+    const rightColumn = document.getElementById('rightColumn');
+    
+    let isScrolling = false;
+    
+    // Synchronize scroll proportionally from left to right
+    leftColumn.addEventListener('scroll', function() {
+      if (isScrolling) return;
+      isScrolling = true;
+      
+      // Calculate scroll percentage of left column
+      const leftScrollTop = leftColumn.scrollTop;
+      const leftScrollHeight = leftColumn.scrollHeight - leftColumn.clientHeight;
+      const scrollPercentage = leftScrollHeight > 0 ? leftScrollTop / leftScrollHeight : 0;
+      
+      // Apply same percentage to right column
+      const rightScrollHeight = rightColumn.scrollHeight - rightColumn.clientHeight;
+      rightColumn.scrollTop = scrollPercentage * rightScrollHeight;
+      
+      requestAnimationFrame(() => {
+        isScrolling = false;
+      });
+    });
+  </script>
+</body>
+</html>
